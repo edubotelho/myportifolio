@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 768" role="img" aria-labelledby="title description">
+  <title id="title">BT-01 — vista frontal</title>
+  <desc id="description">Droide original ilustrado com peças independentes para animação 2D.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#385a78" />
+      <stop offset=".55" stop-color="#1b3a56" />
+      <stop offset="1" stop-color="#10283f" />
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff5df" />
+      <stop offset=".62" stop-color="#e9dcc3" />
+      <stop offset="1" stop-color="#c7bda8" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2=".5">
+      <stop stop-color="#687b89" />
+      <stop offset=".32" stop-color="#d3d9d8" />
+      <stop offset=".7" stop-color="#8c9ba3" />
+      <stop offset="1" stop-color="#4b6170" />
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#63e0f4" />
+      <stop offset=".45" stop-color="#15a4cd" />
+      <stop offset="1" stop-color="#075074" />
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#f4a04a" />
+      <stop offset="1" stop-color="#d1712a" />
+    </linearGradient>
+  </defs>
+
+  <g id="antenna-left" data-pivot="181 182">
+    <path d="M172 179 120 52q-3-8 5-11l8-3q8-2 11 6l52 128z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="m128 46 54 130" fill="none" stroke="#f2f4eb" stroke-width="5" opacity=".7" />
+    <path d="M166 175h34v15h-38z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+  </g>
+  <g id="antenna-right" data-pivot="331 182">
+    <path d="m316 172 52-128q3-8 11-6l8 3q8 3 5 11l-52 127z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M330 176 384 46" fill="none" stroke="#f2f4eb" stroke-width="5" opacity=".7" />
+    <path d="M312 175h34l4 15h-38z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+  </g>
+
+  <g id="foot-left" data-pivot="170 718">
+    <path d="M116 710h87q14 0 19 13l6 20q2 11-10 11H104q-12 0-10-11l6-20q4-13 16-13Z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M106 728h111" stroke="#ecf1ed" stroke-width="5" opacity=".65" />
+    <path d="M100 746h123" stroke="#24435c" stroke-width="5" />
+  </g>
+  <g id="foot-right" data-pivot="342 718">
+    <path d="M309 710h87q12 0 16 13l6 20q2 11-10 11H294q-12 0-10-11l6-20q5-13 19-13Z" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M295 728h111" stroke="#ecf1ed" stroke-width="5" opacity=".65" />
+    <path d="M289 746h123" stroke="#24435c" stroke-width="5" />
+  </g>
+
+  <g id="leg-left" data-pivot="202 592">
+    <path d="M186 593h56l-55 121h-71Z" fill="url(#cream)" stroke="#0b1d2d" stroke-width="6" stroke-linejoin="round" />
+    <path d="M191 606h32l-43 97h-49Z" fill="#f8ecd5" opacity=".65" />
+    <path d="m183 624 14 1-30 70h-15z" fill="url(#orange)" stroke="#8e4a26" stroke-width="2" />
+    <path d="M128 707h60" stroke="#8d9fa8" stroke-width="4" />
+  </g>
+  <g id="leg-right" data-pivot="310 592">
+    <path d="M270 593h56l70 121h-71Z" fill="url(#cream)" stroke="#0b1d2d" stroke-width="6" stroke-linejoin="round" />
+    <path d="M289 606h32l60 97h-49Z" fill="#f8ecd5" opacity=".65" />
+    <path d="m315 625 14-1 31 71h-15z" fill="url(#orange)" stroke="#8e4a26" stroke-width="2" />
+    <path d="M324 707h60" stroke="#8d9fa8" stroke-width="4" />
+  </g>
+
+  <g id="joint-left" data-pivot="204 584">
+    <rect x="170" y="568" width="65" height="35" rx="16" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M187 572v27m30-27v27" stroke="#526b7c" stroke-width="4" />
+    <circle cx="225" cy="585" r="10" fill="#28465f" stroke="#0b1d2d" stroke-width="4" />
+  </g>
+  <g id="joint-right" data-pivot="308 584">
+    <rect x="277" y="568" width="65" height="35" rx="16" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M295 572v27m30-27v27" stroke="#526b7c" stroke-width="4" />
+    <circle cx="287" cy="585" r="10" fill="#28465f" stroke="#0b1d2d" stroke-width="4" />
+  </g>
+
+  <g id="neck" data-pivot="256 393">
+    <rect x="229" y="344" width="54" height="78" rx="7" fill="url(#steel)" stroke="#0b1d2d" stroke-width="5" />
+    <path d="M238 355v53m12-53v53" stroke="#f4f3e7" stroke-width="4" opacity=".65" />
+    <path d="M226 359h60m-60 48h60" stroke="#0b1d2d" stroke-width="7" stroke-linecap="round" />
+  </g>
+
+  <g id="torso" data-pivot="256 497">
+    <rect x="154" y="412" width="204" height="166" rx="22" fill="url(#navy)" stroke="#0b1d2d" stroke-width="6" />
+    <path d="M175 431q-9 7-9 20v100" fill="none" stroke="#789bb3" stroke-width="5" opacity=".65" />
+    <path d="M337 437v108q0 15-13 20" fill="none" stroke="#6a8ba5" stroke-width="4" opacity=".55" />
+    <rect x="183" y="440" width="146" height="101" rx="12" fill="#253c50" stroke="#0b1d2d" stroke-width="5" />
+    <rect x="191" y="448" width="130" height="85" rx="8" fill="url(#cream)" stroke="#8b9492" stroke-width="3" />
+    <path d="M190 552h132" stroke="#6d8aa1" stroke-width="3" opacity=".45" />
+  </g>
+  <g id="torso-indicators" data-pivot="256 490">
+    <circle cx="227" cy="489" r="22" fill="#15334a" stroke="#0b1d2d" stroke-width="3" />
+    <circle cx="227" cy="489" r="16" fill="url(#lens)" />
+    <path d="M217 481q7-7 15-4" fill="none" stroke="#f1fffd" stroke-width="4" stroke-linecap="round" />
+    <path d="M270 470h36m-36 18h36m-36 18h36" stroke="#253e52" stroke-width="9" stroke-linecap="round" />
+    <path d="M270 466h31m-31 18h31m-31 18h31" stroke="#8296a1" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <g id="head" data-pivot="256 338">
+    <rect x="94" y="177" width="324" height="180" rx="30" fill="url(#navy)" stroke="#0b1d2d" stroke-width="7" />
+    <path d="M115 204q10-16 28-16h228q18 0 28 16" fill="none" stroke="#91b0c4" stroke-width="5" opacity=".7" />
+    <path d="M111 320q3 21 25 24h241q22-3 25-24" fill="none" stroke="#395d7a" stroke-width="5" />
+    <rect x="119" y="208" width="274" height="112" rx="14" fill="url(#cream)" stroke="#0b1d2d" stroke-width="6" />
+    <path d="m130 224 24-9h22l-45 37z" fill="#fffdf1" opacity=".75" />
+    <path d="M130 310h251" stroke="#b5a990" stroke-width="3" opacity=".55" />
+  </g>
+  <g id="lens-left" data-pivot="205 264">
+    <circle cx="205" cy="264" r="51" fill="#132d43" stroke="#071827" stroke-width="5" />
+    <circle cx="205" cy="264" r="43" fill="#154966" stroke="#3b6c86" stroke-width="4" />
+    <circle cx="205" cy="264" r="35" fill="url(#lens)" />
+    <circle cx="205" cy="264" r="25" fill="#087da9" />
+    <circle cx="205" cy="264" r="17" fill="#69e8f4" />
+    <path d="M178 241q11-15 28-15" fill="none" stroke="#edffff" stroke-width="6" stroke-linecap="round" />
+    <circle cx="197" cy="255" r="5" fill="#f2ffff" />
+  </g>
+  <g id="lens-right" data-pivot="338 264">
+    <circle cx="338" cy="264" r="32" fill="#102a3f" stroke="#071827" stroke-width="5" />
+    <circle cx="338" cy="264" r="25" fill="#173f5c" stroke="#53768e" stroke-width="3" />
+    <circle cx="338" cy="264" r="19" fill="#0e334c" />
+    <path d="M325 249q7-7 15-7" fill="none" stroke="#dbf2f7" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g id="face-indicator" data-pivot="291 264">
+    <rect x="284" y="209" width="17" height="110" fill="url(#orange)" stroke="#a75d2c" stroke-width="2" />
+    <path d="M288 212v102" stroke="#ffd297" stroke-width="3" opacity=".6" />
+  </g>
+</svg>

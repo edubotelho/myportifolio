@@ -1,6 +1,8 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.getElementById('current-year').textContent = new Date().getFullYear();
+const recordCount = document.querySelectorAll('.journey-row').length;
+document.getElementById('archive-count').textContent = `${String(recordCount).padStart(2, '0')} ENTRADAS · 041`;
 
 const ticker = document.querySelector('.ticker');
 const tickerTrack = ticker.querySelector('.ticker-track');
@@ -92,52 +94,193 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMo
   });
 }
 
-const commsPanel = document.querySelector('.comms-panel');
-const commsLine = commsPanel.querySelector('.comms-line');
-const transmissions = ['Sinal recebido.', 'Dados em órbita.', 'Rota em atualização.'];
-let transmissionTimer;
-
-function startTransmission() {
-  clearTimeout(transmissionTimer);
-  commsLine.classList.remove('is-leaving');
-
-  if (reduceMotion.matches) {
-    commsPanel.classList.remove('is-running');
-    commsLine.textContent = transmissions[0];
-    return;
+const botMessages = {
+  projects: {
+    entry: 'Coordenadas recebidas. Escolha nosso próximo destino.',
+    arrival: 'Salto concluído. O mapa está à sua disposição.',
+    selected: 'Destino identificado. Carregando registros do projeto.',
+    alternate: 'Três planetas catalogados. O universo é maior, prometo.'
+  },
+  contact: {
+    entry: 'Canal de comunicação aberto. Aguardando transmissão.',
+    alternate: 'Se encontrar um bug, podemos chamar de fenômeno cósmico.'
   }
+};
 
-  commsPanel.classList.add('is-running');
-  let phraseIndex = 0;
-  let characterIndex = 0;
-  commsLine.textContent = '';
+const botTemplate = document.getElementById('bt-template');
+const botPanels = new Map();
+document.querySelector('.jump-bot').append(botTemplate.content.cloneNode(true));
 
-  function typeNext() {
-    const phrase = transmissions[phraseIndex];
-    if (characterIndex < phrase.length) {
-      commsLine.textContent += phrase[characterIndex];
-      characterIndex += 1;
-      transmissionTimer = setTimeout(typeNext, 65);
+document.querySelectorAll('[data-bt-slot]').forEach(panel => {
+  const slot = panel.dataset.btSlot;
+  panel.querySelector('.bt-avatar').append(botTemplate.content.cloneNode(true));
+  botPanels.set(slot, { panel, fadeTimer: 0, typingTimer: 0, moodTimer: 0, sleepTimer: 0 });
+
+  panel.querySelector('.bt-avatar').addEventListener('click', () => {
+    const nextMessage = panel.dataset.message === botMessages[slot].alternate
+      ? botMessages[slot].entry
+      : botMessages[slot].alternate;
+    setBot(slot, 'communicate', nextMessage);
+  });
+});
+
+function setBot(slot, state, message) {
+  const bot = botPanels.get(slot);
+  if (!bot) return;
+
+  clearTimeout(bot.fadeTimer);
+  clearTimeout(bot.typingTimer);
+  clearTimeout(bot.moodTimer);
+  clearTimeout(bot.sleepTimer);
+  const dialogue = bot.panel.querySelector('.bt-dialogue');
+  const hasNewMessage = bot.panel.dataset.message && bot.panel.dataset.message !== message;
+  bot.panel.querySelector('.bt-avatar').setAttribute('aria-label', `BT-01: ${message} Ativar para outra mensagem.`);
+  bot.panel.dataset.state = state;
+  bot.panel.dataset.message = message;
+  bot.panel.classList.remove('is-writing');
+
+  function showMessage() {
+    bot.panel.classList.remove('is-changing');
+    if (reduceMotion.matches) {
+      dialogue.textContent = message;
       return;
     }
 
-    transmissionTimer = setTimeout(() => {
-      commsLine.classList.add('is-leaving');
-      transmissionTimer = setTimeout(() => {
-        phraseIndex = (phraseIndex + 1) % transmissions.length;
-        characterIndex = 0;
-        commsLine.textContent = '';
-        commsLine.classList.remove('is-leaving');
-        typeNext();
-      }, 250);
-    }, 2800);
+    dialogue.textContent = '';
+    bot.panel.classList.add('is-writing');
+    let index = 0;
+
+    function typeNext() {
+      dialogue.textContent += message[index];
+      index += 1;
+      if (index < message.length) {
+        bot.typingTimer = setTimeout(typeNext, 28);
+      } else {
+        bot.panel.classList.remove('is-writing');
+      }
+    }
+
+    typeNext();
   }
 
-  typeNext();
+  if (hasNewMessage && !reduceMotion.matches) {
+    bot.panel.classList.add('is-changing');
+    bot.fadeTimer = setTimeout(showMessage, 150);
+  } else {
+    showMessage();
+  }
+
+  if (state !== 'idle' && state !== 'sleep') {
+    bot.moodTimer = setTimeout(() => { bot.panel.dataset.state = 'idle'; }, 2600);
+  }
+  if (state !== 'sleep') {
+    bot.sleepTimer = setTimeout(() => { bot.panel.dataset.state = 'sleep'; }, 18000);
+  }
 }
 
-startTransmission();
-reduceMotion.addEventListener('change', startTransmission);
+if ('IntersectionObserver' in window) {
+  const botObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const slot = entry.target.dataset.btSlot;
+      setBot(slot, 'communicate', botMessages[slot].entry);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .5 });
+  botObserver.observe(botPanels.get('projects').panel);
+  botObserver.observe(botPanels.get('contact').panel);
+}
+
+reduceMotion.addEventListener('change', () => {
+  botPanels.forEach(bot => {
+    clearTimeout(bot.fadeTimer);
+    clearTimeout(bot.typingTimer);
+    bot.panel.classList.remove('is-changing', 'is-writing');
+    bot.panel.querySelector('.bt-dialogue').textContent = bot.panel.dataset.message;
+    if (reduceMotion.matches) bot.panel.dataset.state = 'idle';
+  });
+});
+
+const exploreLink = document.querySelector('.explore-link');
+const jumpOverlay = document.querySelector('.jump-overlay');
+const jumpCanvas = document.querySelector('.jump-canvas');
+const projectsSection = document.getElementById('projetos');
+let isJumping = false;
+let jumpFrame;
+
+function animateJump() {
+  const context = jumpCanvas.getContext('2d');
+  if (!context) return;
+
+  cancelAnimationFrame(jumpFrame);
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  jumpCanvas.width = Math.round(width * scale);
+  jumpCanvas.height = Math.round(height * scale);
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+
+  const reach = Math.hypot(width, height) / 2;
+  const stars = Array.from({ length: 90 }, () => ({
+    angle: Math.random() * Math.PI * 2,
+    distance: 25 + Math.sqrt(Math.random()) * reach,
+    width: 1 + Math.random()
+  }));
+  const start = performance.now();
+
+  function draw(now) {
+    const progress = Math.min((now - start) / 720, 1);
+    context.clearRect(0, 0, width, height);
+    context.lineCap = 'round';
+
+    stars.forEach(star => {
+      const xDirection = Math.cos(star.angle);
+      const yDirection = Math.sin(star.angle);
+      const radius = star.distance * (1 + progress * .8);
+      const length = 2 + progress * (18 + star.distance * .11);
+      const x = width / 2 + xDirection * radius;
+      const y = height / 2 + yDirection * radius;
+
+      context.beginPath();
+      context.moveTo(x - xDirection * length, y - yDirection * length);
+      context.lineTo(x, y);
+      context.strokeStyle = `rgba(219, 237, 249, ${.35 + progress * .5})`;
+      context.lineWidth = star.width;
+      context.stroke();
+    });
+
+    if (progress < 1) jumpFrame = requestAnimationFrame(draw);
+  }
+
+  jumpFrame = requestAnimationFrame(draw);
+}
+
+exploreLink.addEventListener('click', event => {
+  if (isJumping) {
+    event.preventDefault();
+    return;
+  }
+  if (reduceMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  isJumping = true;
+  jumpOverlay.classList.add('is-active');
+  animateJump();
+
+  setTimeout(() => {
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    projectsSection.scrollIntoView({ block: 'start' });
+    document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    history.pushState(null, '', '#projetos');
+    document.getElementById('projects-title').focus({ preventScroll: true });
+  }, 340);
+
+  setTimeout(() => {
+    jumpOverlay.classList.remove('is-active');
+    setBot('projects', 'communicate', botMessages.projects.arrival);
+    isJumping = false;
+  }, 760);
+});
 
 const galaxyCore = document.querySelector('.galaxy-core');
 const coreMessage = document.getElementById('core-message');
@@ -208,6 +351,8 @@ planetButtons.forEach(button => {
     projectFields.description.textContent = project.description;
     projectFields.tech.textContent = project.tech;
     projectFields.link.href = project.url;
+
+    setBot('projects', 'scan', botMessages.projects.selected);
 
     if (!reduceMotion.matches) {
       clearTimeout(scanTimer);

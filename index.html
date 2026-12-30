@@ -16,10 +16,45 @@
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="jump-overlay" aria-hidden="true">
+      <canvas class="jump-canvas"></canvas>
+      <div class="jump-readout">
+        <span class="jump-bot"></span>
+        <span class="jump-readout-text">BT-01 / ROTA CALCULADA · SETOR 041</span>
+      </div>
+    </div>
+
+    <template id="bt-template">
+      <svg class="bt-sprite" viewBox="0 0 64 64" aria-hidden="true">
+        <g class="bt-antenna" stroke-linejoin="round">
+          <path d="M17 18 10 3l3-1 8 16m26 0 8-16 3 1-7 15" fill="#aab8bd" stroke="#0b1d2d" stroke-width="2" />
+          <path d="M16 16h7v4h-8zm25 0h7l1 4h-8z" fill="#617b8b" stroke="#0b1d2d" stroke-width="2" />
+        </g>
+        <path d="M28 48h8v8h-8z" fill="#aab8bd" stroke="#0b1d2d" stroke-width="2" />
+        <path d="M20 54h24q3 0 3 3v7H17v-7q0-3 3-3Z" fill="#254763" stroke="#0b1d2d" stroke-width="2" />
+        <path d="M24 57h16v6H24z" fill="#e9ddc7" />
+        <circle cx="28" cy="60" r="2" fill="#21acd1" />
+        <g class="bt-head">
+          <rect x="4" y="17" width="56" height="32" rx="6" fill="#24445f" stroke="#0b1d2d" stroke-width="2" />
+          <path d="M8 24q2-4 7-4h35q5 0 7 4" fill="none" stroke="#85a7ba" stroke-width="2" />
+          <rect x="9" y="23" width="46" height="21" rx="3" fill="#e9ddc7" stroke="#0b1d2d" stroke-width="2" />
+          <path d="M39 23h3v21h-3z" fill="#d98c58" />
+        </g>
+        <g class="bt-eyes">
+          <circle cx="25" cy="33" r="10" fill="#102c42" stroke="#0b1d2d" stroke-width="2" />
+          <circle cx="25" cy="33" r="7" fill="#087fa8" />
+          <circle cx="25" cy="33" r="4.5" fill="#58dceb" />
+          <path d="M20 29q2-3 5-3" fill="none" stroke="#efffff" stroke-width="2" stroke-linecap="round" />
+          <circle cx="48" cy="33" r="6" fill="#13344d" stroke="#0b1d2d" stroke-width="2" />
+          <path d="M45 30q2-2 4-2" fill="none" stroke="#d0e9f0" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+        <path class="bt-scan-ray" d="M61 28h5m-4 6h6" fill="none" stroke="#a8d2f4" stroke-width="1.5" />
+      </svg>
+    </template>
 
     <header class="site-header" id="topo">
       <a class="brand" href="#topo" aria-label="Eduardo Botelho, voltar ao início">
-        <span class="brand-mark" aria-hidden="true">e<span class="brand-dot">.</span></span>
+        <span class="brand-mark" aria-hidden="true"><span class="brand-initial">e</span><span class="brand-dot">.</span></span>
         <span class="brand-label">eduardo<span>botelho</span></span>
       </a>
 
@@ -40,7 +75,7 @@
           <p class="hero-lead">Engenharia de Software, <em>dados</em> e ideias que ganham forma em código.</p>
           <p class="hero-description">Estudo Engenharia de Software e exploro tecnologia de ponta a ponta. Tenho interesse especial em dados, da coleta à organização, e também gosto de construir ferramentas e experiências digitais.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary explore-link" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#sobre">Um pouco sobre mim <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-footnote"><span class="tiny-star" aria-hidden="true">✳</span> Sempre aprendendo. Sempre criando.</div>
@@ -53,15 +88,17 @@
           <div class="ship-orbit" aria-hidden="true">
             <img class="ship-sprite" src="./starship.svg" alt="" />
           </div>
+          <div class="bot-orbit" aria-hidden="true">
+            <img class="bot-orbit-sprite" src="./img/bt-01-rig.svg" alt="" />
+          </div>
+          <div class="coffee-orbit" aria-hidden="true">
+            <img class="coffee-orbit-sprite" src="./img/coffee-orbit.svg" alt="" />
+          </div>
           <span class="orbit-point orbit-point-one" aria-hidden="true"></span>
           <span class="orbit-point orbit-point-two" aria-hidden="true"></span>
           <span class="orbit-point orbit-point-three" aria-hidden="true"></span>
           <span class="art-coordinate art-coordinate-top" aria-hidden="true">PARANÁ / BRASIL</span>
           <span class="art-coordinate art-coordinate-bottom" aria-hidden="true">SECTOR / 041</span>
-          <div class="comms-panel" aria-hidden="true">
-            <span class="comms-label"><span class="comms-indicator"></span>COMMS / 041</span>
-            <span class="comms-line">Sinal recebido.</span>
-          </div>
           <div class="portrait-frame">
             <img src="https://github.com/edubotelho.png?size=600" alt="Avatar de Eduardo Botelho" loading="eager" onerror="this.classList.add('image-error')" />
             <span class="portrait-fallback" aria-hidden="true">E<span>.</span></span>
@@ -110,71 +147,86 @@
         </div>
       </section>
 
-      <section class="projects section-shell" id="projetos" aria-labelledby="projects-title">
-        <div class="section-heading reveal">
-          <div>
-            <p class="section-index">02 / Projetos</p>
-            <h2 id="projects-title">Projetos em <span class="serif-accent">órbita.</span></h2>
-          </div>
-          <p>Uma pequena galáxia de estudos e ferramentas. Selecione um planeta para conhecer cada projeto.</p>
-        </div>
-
-        <div class="project-universe reveal">
-          <div class="galaxy-map" role="group" aria-label="Mapa interativo de projetos">
-            <div class="galaxy-disc" aria-hidden="true"></div>
-            <svg class="galaxy-arms" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path d="M350 300 C389 269 380 225 338 207 C282 182 218 218 212 284 C205 369 288 436 384 427 C489 418 555 328 524 229" />
-              <path d="M350 300 C312 326 320 372 365 392 C424 418 487 378 494 312 C504 225 420 159 323 169 C218 181 153 270 183 369" />
-              <path d="M350 300 C370 315 365 344 341 354 C307 368 278 345 277 313 C274 264 321 234 373 244" />
-            </svg>
-            <button class="galaxy-core" type="button" aria-label="Abrir transmissão do núcleo" aria-expanded="false" aria-controls="core-message"></button>
-            <p class="core-message" id="core-message" role="status" hidden>CANAL 041 / Há sempre mais uma órbita.</p>
-            <span class="map-label map-label-top" aria-hidden="true">MAPA / PROJETOS</span>
-            <span class="map-label map-label-bottom" aria-hidden="true">EXPLORE A ÓRBITA ↗</span>
-            <span class="map-coordinate" aria-hidden="true">R-041 / N-03</span>
-            <svg class="map-glyphs" viewBox="0 0 102 24" aria-hidden="true">
-              <path d="M2 18V5h9M17 5h8l4 6-4 7h-8V9M39 18l5-13 5 13M41 14h6M58 5v13h9M75 5h10v5h-7v8h9M95 5v13" />
-            </svg>
-
-            <button class="planet planet-data is-selected" type="button" data-project="scraping" aria-controls="project-detail" aria-pressed="true">
-              <span class="planet-sphere" aria-hidden="true"></span>
-              <span class="planet-name">01 <b>Dados</b></span>
-            </button>
-            <button class="planet planet-tool" type="button" data-project="volumes" aria-controls="project-detail" aria-pressed="false">
-              <span class="planet-sphere" aria-hidden="true"></span>
-              <span class="planet-name">02 <b>Ferramenta</b></span>
-            </button>
-            <button class="planet planet-color" type="button" data-project="colors" aria-controls="project-detail" aria-pressed="false">
-              <span class="planet-sphere" aria-hidden="true"></span>
-              <span class="planet-name">03 <b>Experimento</b></span>
-            </button>
+      <section class="projects" id="projetos" aria-labelledby="projects-title">
+        <div class="projects-inner section-shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-index">02 / Projetos</p>
+              <h2 id="projects-title" tabindex="-1">Projetos em <span class="serif-accent">órbita.</span></h2>
+            </div>
+            <p>Uma pequena galáxia de estudos e ferramentas. Selecione um planeta para conhecer cada projeto.</p>
           </div>
 
-          <article class="project-detail" id="project-detail" data-active-project="scraping" aria-live="polite">
-            <div class="detail-topline">
-              <span>PLANETA SELECIONADO</span>
-              <span id="project-counter">01 / 03</span>
+          <div class="mission-strip bt-panel reveal" data-bt-slot="projects">
+            <button class="bt-avatar" type="button" aria-label="Interagir com BT-01"></button>
+            <div class="bt-panel-copy">
+              <span class="comms-label"><span class="comms-indicator"></span>BT-01 / NAVEGAÇÃO</span>
+              <span class="bt-dialogue">Coordenadas recebidas. Escolha nosso próximo destino.</span>
             </div>
-            <div class="detail-symbol" aria-hidden="true">
-              <span></span>
+            <span class="mission-coordinate" aria-hidden="true">R-041 / N-03</span>
+          </div>
+
+          <div class="project-universe reveal">
+            <div class="galaxy-map" role="group" aria-label="Mapa interativo de projetos">
+              <div class="galaxy-disc" aria-hidden="true"></div>
+              <svg class="galaxy-arms" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <path d="M350 300 C389 269 380 225 338 207 C282 182 218 218 212 284 C205 369 288 436 384 427 C489 418 555 328 524 229" />
+                <path d="M350 300 C312 326 320 372 365 392 C424 418 487 378 494 312 C504 225 420 159 323 169 C218 181 153 270 183 369" />
+                <path d="M350 300 C370 315 365 344 341 354 C307 368 278 345 277 313 C274 264 321 234 373 244" />
+              </svg>
+              <button class="galaxy-core" type="button" aria-label="Abrir transmissão do núcleo" aria-expanded="false" aria-controls="core-message"></button>
+              <p class="core-message" id="core-message" role="status" hidden>CANAL 041 / Há sempre mais uma órbita.</p>
+              <span class="map-label map-label-top" aria-hidden="true">MAPA / PROJETOS</span>
+              <span class="map-label map-label-bottom" aria-hidden="true">EXPLORE A ÓRBITA ↗</span>
+              <span class="map-coordinate" aria-hidden="true">R-041 / N-03</span>
+              <svg class="map-glyphs" viewBox="0 0 102 24" aria-hidden="true">
+                <path d="M2 18V5h9M17 5h8l4 6-4 7h-8V9M39 18l5-13 5 13M41 14h6M58 5v13h9M75 5h10v5h-7v8h9M95 5v13" />
+              </svg>
+
+              <button class="planet planet-data is-selected" type="button" data-project="scraping" aria-controls="project-detail" aria-pressed="true">
+                <span class="planet-sphere" aria-hidden="true"></span>
+                <span class="planet-name">01 <b>Dados</b></span>
+              </button>
+              <button class="planet planet-tool" type="button" data-project="volumes" aria-controls="project-detail" aria-pressed="false">
+                <span class="planet-sphere" aria-hidden="true"></span>
+                <span class="planet-name">02 <b>Ferramenta</b></span>
+              </button>
+              <button class="planet planet-color" type="button" data-project="colors" aria-controls="project-detail" aria-pressed="false">
+                <span class="planet-sphere" aria-hidden="true"></span>
+                <span class="planet-name">03 <b>Experimento</b></span>
+              </button>
             </div>
-            <div class="detail-copy">
-              <p class="detail-category" id="project-category">Dados / Estudo em Python</p>
-              <h3 id="project-name">Web scraping de vagas</h3>
-              <p id="project-description">Coleta dados de vagas em uma página de teste e organiza as informações em um arquivo CSV.</p>
-              <p class="detail-tech" id="project-tech">Python · Requests · BeautifulSoup · CSV</p>
-              <a class="detail-link" id="project-link" href="https://github.com/edubotelho/web-scraping-vagas" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+
+            <article class="project-detail" id="project-detail" data-active-project="scraping" aria-live="polite">
+              <div class="detail-topline">
+                <span>PLANETA SELECIONADO</span>
+                <span id="project-counter">01 / 03</span>
+              </div>
+              <div class="detail-symbol" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="detail-copy">
+                <p class="detail-category" id="project-category">Dados / Estudo em Python</p>
+                <h3 id="project-name">Web scraping de vagas</h3>
+                <p id="project-description">Coleta dados de vagas em uma página de teste e organiza as informações em um arquivo CSV.</p>
+                <p class="detail-tech" id="project-tech">Python · Requests · BeautifulSoup · CSV</p>
+                <a class="detail-link" id="project-link" href="https://github.com/edubotelho/web-scraping-vagas" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+          <p class="projects-note reveal">A galáxia cresce com o tempo. Novos projetos vão encontrar seu lugar aqui.</p>
+          <a class="all-projects reveal" href="https://github.com/edubotelho" target="_blank" rel="noopener noreferrer">Ver mais no GitHub <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="projects-note reveal">A galáxia cresce com o tempo. Novos projetos vão encontrar seu lugar aqui.</p>
-        <a class="all-projects reveal" href="https://github.com/edubotelho" target="_blank" rel="noopener noreferrer">Ver mais no GitHub <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="journey section-shell" id="jornada" aria-labelledby="journey-title">
         <div class="journey-heading reveal">
           <p class="section-index">03 / Agora</p>
           <h2 id="journey-title">O caminho também faz parte do <span class="serif-accent">trabalho.</span></h2>
+        </div>
+        <div class="archive-heading reveal" aria-hidden="true">
+          <span>ARQUIVO PESSOAL / REGISTROS ATIVOS</span>
+          <span id="archive-count">03 ENTRADAS · 041</span>
         </div>
         <div class="journey-list">
           <div class="journey-row reveal">
@@ -199,16 +251,37 @@
       </section>
 
       <section class="contact" id="contato" aria-labelledby="contact-title">
+        <div class="cockpit-window" aria-hidden="true">
+          <div class="cockpit-stars"></div>
+          <div class="cockpit-nebula"></div>
+        </div>
+        <div class="cockpit-frame" aria-hidden="true">
+          <span class="cockpit-arch"></span>
+          <span class="cockpit-strut cockpit-strut-left"></span>
+          <span class="cockpit-strut cockpit-strut-right"></span>
+          <span class="cockpit-console"></span>
+          <span class="cockpit-console-light cockpit-console-light-left"></span>
+          <span class="cockpit-console-light cockpit-console-light-right"></span>
+        </div>
         <div class="contact-inner section-shell reveal">
-          <p class="section-index">04 / Contato</p>
-          <div class="contact-top">
-            <span class="contact-asterisk" aria-hidden="true">✳</span>
-            <span>Um bom projeto começa<br />com uma conversa.</span>
+          <div class="cockpit-topline">
+            <p class="section-index">04 / Contato</p>
+            <div class="cockpit-droid" aria-hidden="true">
+              <span class="cockpit-droid-portrait"></span>
+              <span class="cockpit-droid-signal"></span>
+              <span>BT-01 / SISTEMAS PRONTOS</span>
+            </div>
           </div>
-          <h2 id="contact-title">Vamos criar algo <span>interessante?</span></h2>
-          <div class="contact-bottom">
-            <p>Enquanto este espaço cresce, acompanhe o que estou construindo no GitHub.</p>
-            <a class="button button-light" href="https://github.com/edubotelho" target="_blank" rel="noopener noreferrer">Conhecer meu GitHub <span aria-hidden="true">↗</span></a>
+          <div class="cockpit-scene">
+            <span class="cockpit-scene-index" aria-hidden="true">SETOR 041 · ROTA ABERTA</span>
+            <h2 id="contact-title" tabindex="-1">A jornada continua.</h2>
+          </div>
+          <div class="cockpit-controls">
+            <div class="cockpit-channel">
+              <span>CANAL ABERTO / PARANÁ · BRASIL</span>
+              <a href="https://github.com/edubotelho" target="_blank" rel="noopener noreferrer">Conhecer meu GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="hyperjump-button" href="#topo">Iniciar salto hiperespacial <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
