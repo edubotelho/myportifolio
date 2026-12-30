@@ -2,6 +2,38 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.getElementById('current-year').textContent = new Date().getFullYear();
 
+const ticker = document.querySelector('.ticker');
+const tickerTrack = ticker.querySelector('.ticker-track');
+const tickerSequence = tickerTrack.firstElementChild;
+
+function fillTicker() {
+  const sequenceWidth = tickerSequence.getBoundingClientRect().width;
+  if (!sequenceWidth) {
+    return;
+  }
+
+  const copiesNeeded = Math.max(2, Math.ceil(ticker.clientWidth / sequenceWidth) + 2);
+  while (tickerTrack.children.length > copiesNeeded) {
+    tickerTrack.lastElementChild.remove();
+  }
+  while (tickerTrack.children.length < copiesNeeded) {
+    tickerTrack.append(tickerSequence.cloneNode(true));
+  }
+
+  ticker.style.setProperty('--marquee-shift', `-${sequenceWidth}px`);
+  ticker.style.setProperty('--marquee-duration', `${sequenceWidth / 36}s`);
+  ticker.classList.add('is-ready');
+}
+
+fillTicker();
+if ('ResizeObserver' in window) {
+  const tickerObserver = new ResizeObserver(fillTicker);
+  tickerObserver.observe(ticker);
+  tickerObserver.observe(tickerSequence);
+} else {
+  window.addEventListener('resize', fillTicker);
+}
+
 const progressBar = document.querySelector('.scroll-progress');
 let scrollTicking = false;
 
@@ -60,6 +92,62 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMo
   });
 }
 
+const commsPanel = document.querySelector('.comms-panel');
+const commsLine = commsPanel.querySelector('.comms-line');
+const transmissions = ['Sinal recebido.', 'Dados em órbita.', 'Rota em atualização.'];
+let transmissionTimer;
+
+function startTransmission() {
+  clearTimeout(transmissionTimer);
+  commsLine.classList.remove('is-leaving');
+
+  if (reduceMotion.matches) {
+    commsPanel.classList.remove('is-running');
+    commsLine.textContent = transmissions[0];
+    return;
+  }
+
+  commsPanel.classList.add('is-running');
+  let phraseIndex = 0;
+  let characterIndex = 0;
+  commsLine.textContent = '';
+
+  function typeNext() {
+    const phrase = transmissions[phraseIndex];
+    if (characterIndex < phrase.length) {
+      commsLine.textContent += phrase[characterIndex];
+      characterIndex += 1;
+      transmissionTimer = setTimeout(typeNext, 65);
+      return;
+    }
+
+    transmissionTimer = setTimeout(() => {
+      commsLine.classList.add('is-leaving');
+      transmissionTimer = setTimeout(() => {
+        phraseIndex = (phraseIndex + 1) % transmissions.length;
+        characterIndex = 0;
+        commsLine.textContent = '';
+        commsLine.classList.remove('is-leaving');
+        typeNext();
+      }, 250);
+    }, 2800);
+  }
+
+  typeNext();
+}
+
+startTransmission();
+reduceMotion.addEventListener('change', startTransmission);
+
+const galaxyCore = document.querySelector('.galaxy-core');
+const coreMessage = document.getElementById('core-message');
+galaxyCore.addEventListener('click', () => {
+  const open = galaxyCore.getAttribute('aria-expanded') !== 'true';
+  galaxyCore.setAttribute('aria-expanded', String(open));
+  galaxyCore.setAttribute('aria-label', open ? 'Fechar transmissão do núcleo' : 'Abrir transmissão do núcleo');
+  coreMessage.hidden = !open;
+});
+
 // Edite estes dados para adicionar ou trocar planetas do mapa de projetos.
 const projects = {
   scraping: {
@@ -90,6 +178,8 @@ const projects = {
 
 const planetButtons = document.querySelectorAll('.planet[data-project]');
 const projectDetail = document.getElementById('project-detail');
+let scanTimer;
+let scanFrame;
 const projectFields = {
   counter: document.getElementById('project-counter'),
   category: document.getElementById('project-category'),
@@ -118,6 +208,16 @@ planetButtons.forEach(button => {
     projectFields.description.textContent = project.description;
     projectFields.tech.textContent = project.tech;
     projectFields.link.href = project.url;
+
+    if (!reduceMotion.matches) {
+      clearTimeout(scanTimer);
+      cancelAnimationFrame(scanFrame);
+      projectDetail.classList.remove('is-scanning');
+      scanFrame = requestAnimationFrame(() => {
+        projectDetail.classList.add('is-scanning');
+        scanTimer = setTimeout(() => projectDetail.classList.remove('is-scanning'), 700);
+      });
+    }
   });
 });
 

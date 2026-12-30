@@ -50,24 +50,38 @@
           <div class="art-grid" aria-hidden="true"></div>
           <div class="orbit orbit-outer" aria-hidden="true"></div>
           <div class="orbit orbit-inner" aria-hidden="true"></div>
+          <div class="ship-orbit" aria-hidden="true">
+            <img class="ship-sprite" src="./starship.svg" alt="" />
+          </div>
           <span class="orbit-point orbit-point-one" aria-hidden="true"></span>
           <span class="orbit-point orbit-point-two" aria-hidden="true"></span>
           <span class="orbit-point orbit-point-three" aria-hidden="true"></span>
           <span class="art-coordinate art-coordinate-top" aria-hidden="true">PARANÁ / BRASIL</span>
-          <span class="art-coordinate art-coordinate-bottom" aria-hidden="true">SIGNAL / 001</span>
+          <span class="art-coordinate art-coordinate-bottom" aria-hidden="true">SECTOR / 041</span>
+          <div class="comms-panel" aria-hidden="true">
+            <span class="comms-label"><span class="comms-indicator"></span>COMMS / 041</span>
+            <span class="comms-line">Sinal recebido.</span>
+          </div>
           <div class="portrait-frame">
             <img src="https://github.com/edubotelho.png?size=600" alt="Avatar de Eduardo Botelho" loading="eager" onerror="this.classList.add('image-error')" />
             <span class="portrait-fallback" aria-hidden="true">E<span>.</span></span>
           </div>
-          <div class="art-stamp" aria-hidden="true"><span>CRIAR</span><span>EXPLORAR</span><span>EVOLUIR</span></div>
           <div class="art-corner" aria-hidden="true">↗</div>
         </div>
       </section>
 
       <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
-          <span>ENGENHARIA DE SOFTWARE <i>✳</i> DADOS <i>✳</i> DESENVOLVIMENTO <i>✳</i> IDEIAS EM MOVIMENTO <i>✳</i></span>
-          <span>ENGENHARIA DE SOFTWARE <i>✳</i> DADOS <i>✳</i> DESENVOLVIMENTO <i>✳</i> IDEIAS EM MOVIMENTO <i>✳</i></span>
+          <div class="ticker-sequence">
+            <span class="ticker-word">ENGENHARIA DE SOFTWARE</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-word">DADOS</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-word">DESENVOLVIMENTO</span>
+            <span class="ticker-dot"></span>
+            <span class="ticker-word">IDEIAS EM MOVIMENTO</span>
+            <span class="ticker-dot"></span>
+          </div>
         </div>
       </div>
 
@@ -78,7 +92,10 @@
         </div>
         <div class="about-grid">
           <div class="about-aside reveal">
-            <div class="aside-symbol" aria-hidden="true"><span class="symbol-ring"></span><span class="symbol-core">e.</span></div>
+            <div class="aside-symbol">
+              <span class="symbol-ring" aria-hidden="true"></span>
+              <img class="about-portrait" src="./img/Group 2.png" alt="Retrato de Eduardo Botelho" width="1442" height="1442" loading="lazy" decoding="async" />
+            </div>
             <p>Paraná, Brasil <span aria-hidden="true">↗</span></p>
           </div>
           <div class="about-text reveal">
@@ -103,16 +120,21 @@
         </div>
 
         <div class="project-universe reveal">
-          <div class="galaxy-map" role="group" aria-label="Selecione um planeta para ver um projeto">
+          <div class="galaxy-map" role="group" aria-label="Mapa interativo de projetos">
             <div class="galaxy-disc" aria-hidden="true"></div>
             <svg class="galaxy-arms" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path d="M350 300 C389 269 380 225 338 207 C282 182 218 218 212 284 C205 369 288 436 384 427 C489 418 555 328 524 229" />
               <path d="M350 300 C312 326 320 372 365 392 C424 418 487 378 494 312 C504 225 420 159 323 169 C218 181 153 270 183 369" />
               <path d="M350 300 C370 315 365 344 341 354 C307 368 278 345 277 313 C274 264 321 234 373 244" />
             </svg>
-            <div class="galaxy-core" aria-hidden="true"></div>
+            <button class="galaxy-core" type="button" aria-label="Abrir transmissão do núcleo" aria-expanded="false" aria-controls="core-message"></button>
+            <p class="core-message" id="core-message" role="status" hidden>CANAL 041 / Há sempre mais uma órbita.</p>
             <span class="map-label map-label-top" aria-hidden="true">MAPA / PROJETOS</span>
             <span class="map-label map-label-bottom" aria-hidden="true">EXPLORE A ÓRBITA ↗</span>
+            <span class="map-coordinate" aria-hidden="true">R-041 / N-03</span>
+            <svg class="map-glyphs" viewBox="0 0 102 24" aria-hidden="true">
+              <path d="M2 18V5h9M17 5h8l4 6-4 7h-8V9M39 18l5-13 5 13M41 14h6M58 5v13h9M75 5h10v5h-7v8h9M95 5v13" />
+            </svg>
 
             <button class="planet planet-data is-selected" type="button" data-project="scraping" aria-controls="project-detail" aria-pressed="true">
               <span class="planet-sphere" aria-hidden="true"></span>
